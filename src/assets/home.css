@@ -1,0 +1,400 @@
+/* ─────────────────────────────────────────
+   Home.css  —  Heart Disease Prediction UI
+   ───────────────────────────────────────── */
+
+/* ── Root ── */
+.hp-root {
+  background: #f8f5f5;
+  min-height: 100vh;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  color: #1a1010;
+}
+
+/* ── HERO ── */
+.hp-hero {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem 2.5rem;
+  overflow: hidden;
+}
+
+.hp-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  border-bottom: 1px solid #f0e8e8;
+}
+
+/* Pulse rings */
+.hp-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1.5px solid #c0393920;
+  transform: translate(-50%, -50%) scale(0.7);
+  opacity: 0;
+  animation: hpPulse 3.6s ease-out infinite;
+}
+.hp-pulse-1 { width: 200px; height: 200px; animation-delay: 0s; }
+.hp-pulse-2 { width: 340px; height: 340px; animation-delay: 0.9s; }
+.hp-pulse-3 { width: 480px; height: 480px; animation-delay: 1.8s; }
+
+@keyframes hpPulse {
+  0%   { opacity: 0.55; transform: translate(-50%, -50%) scale(0.7); }
+  100% { opacity: 0;    transform: translate(-50%, -50%) scale(1.15); }
+}
+
+.hp-hero-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 660px;
+  animation: hpFadeUp 0.65s ease both;
+}
+
+/* Badge */
+.hp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #fff5f5;
+  color: #9b2c2c;
+  border: 1px solid #f5c6c6;
+  border-radius: 999px;
+  padding: 5px 16px;
+  font-size: 12px;
+  font-family: 'Helvetica Neue', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.75rem;
+  animation: hpFadeDown 0.5s ease both;
+}
+
+/* Headline */
+.hp-h1 {
+  font-size: clamp(26px, 5vw, 42px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #1a0a0a;
+  margin-bottom: 1.1rem;
+  animation: hpFadeUp 0.6s ease 0.1s both;
+}
+.hp-h1-accent {
+  color: #b91c1c;
+  font-style: italic;
+}
+
+/* Sub */
+.hp-hero-sub {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 15px;
+  color: #6b4c4c;
+  line-height: 1.75;
+  margin-bottom: 2rem;
+  animation: hpFadeUp 0.6s ease 0.2s both;
+}
+
+/* Buttons */
+.hp-hero-btns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: hpFadeUp 0.6s ease 0.3s both;
+}
+
+.hp-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #b91c1c;
+  color: #fff;
+  border: none;
+  padding: 11px 26px;
+  border-radius: 8px;
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.hp-btn-primary:hover {
+  background: #991b1b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px #b91c1c30;
+}
+.hp-btn-primary:active { transform: scale(0.98); }
+
+.hp-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: #1a0a0a;
+  border: 1px solid #d6b8b8;
+  padding: 11px 26px;
+  border-radius: 8px;
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.hp-btn-outline:hover {
+  background: #fff5f5;
+  border-color: #b91c1c;
+  transform: translateY(-2px);
+}
+.hp-btn-outline:active { transform: scale(0.98); }
+
+/* ECG */
+.hp-ecg {
+  width: 100%;
+  height: 52px;
+  margin-top: 2.25rem;
+  animation: hpFadeUp 0.6s ease 0.45s both;
+}
+.hp-ecg-path {
+  stroke: #dc2626;
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: hpDash 2.4s ease 0.9s forwards;
+}
+@keyframes hpDash {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ── STATS ── */
+.hp-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  background: #e8d8d8;
+  border-top: 1px solid #e8d8d8;
+  border-bottom: 1px solid #e8d8d8;
+}
+
+.hp-stat {
+  flex: 1 1 120px;
+  background: #fff;
+  text-align: center;
+  padding: 1.4rem 1rem;
+}
+.hp-stat-val {
+  font-size: 26px;
+  font-weight: 400;
+  color: #b91c1c;
+  letter-spacing: -0.03em;
+  font-family: 'Georgia', serif;
+}
+.hp-stat-lbl {
+  font-size: 11px;
+  color: #8b6060;
+  font-family: 'Helvetica Neue', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ── SECTIONS ── */
+.hp-section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem;
+}
+
+.hp-section-eyebrow {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b91c1c;
+  margin-bottom: 0.4rem;
+}
+
+.hp-section-title {
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #1a0a0a;
+  margin-bottom: 2rem;
+}
+
+/* ── FEATURE CARDS ── */
+.hp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.hp-card {
+  background: #fff;
+  border: 1px solid #ecdada;
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.hp-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px #b91c1c0e;
+}
+
+.hp-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+/* accent colors */
+.hp-card--accent-red   .hp-card-icon { background: #fff5f5; color: #b91c1c; }
+.hp-card--accent-blue  .hp-card-icon { background: #eff6ff; color: #1d4ed8; }
+.hp-card--accent-green .hp-card-icon { background: #f0fdf4; color: #15803d; }
+.hp-card--accent-amber .hp-card-icon { background: #fffbeb; color: #b45309; }
+
+.hp-card-title {
+  font-size: 15px;
+  font-weight: 400;
+  color: #1a0a0a;
+  margin-bottom: 0.4rem;
+  font-family: 'Georgia', serif;
+}
+
+.hp-card-desc {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 13px;
+  color: #6b4c4c;
+  line-height: 1.65;
+}
+
+/* ── HOW IT WORKS ── */
+.hp-steps {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.hp-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 1.4rem 0;
+  position: relative;
+}
+
+.hp-step-num {
+  font-family: 'Georgia', serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #f5c6c6;
+  line-height: 1;
+  min-width: 52px;
+  letter-spacing: -0.04em;
+  flex-shrink: 0;
+}
+
+.hp-step-line {
+  position: absolute;
+  left: 26px;
+  top: calc(1.4rem + 36px);
+  bottom: calc(-1.4rem + 0px);
+  width: 1px;
+  background: #f0dcdc;
+}
+
+.hp-step-title {
+  font-size: 16px;
+  font-weight: 400;
+  color: #1a0a0a;
+  margin-bottom: 4px;
+  font-family: 'Georgia', serif;
+  margin-top: 6px;
+}
+
+.hp-step-desc {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 13px;
+  color: #6b4c4c;
+  line-height: 1.65;
+}
+
+/* ── CTA ── */
+.hp-cta {
+  background: #fff;
+  border-top: 1px solid #f0dcdc;
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.hp-cta-icon {
+  color: #dc2626;
+  margin-bottom: 1rem;
+  animation: hpHeartbeat 1.4s ease-in-out infinite;
+}
+
+@keyframes hpHeartbeat {
+  0%, 100% { transform: scale(1); }
+  14%       { transform: scale(1.18); }
+  28%       { transform: scale(1); }
+  42%       { transform: scale(1.1); }
+  56%       { transform: scale(1); }
+}
+
+.hp-cta-title {
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #1a0a0a;
+  margin-bottom: 0.5rem;
+}
+
+.hp-cta-sub {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  color: #8b6060;
+  margin-bottom: 1.75rem;
+}
+
+.hp-disclaimer {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 11px;
+  color: #b8a0a0;
+  margin-top: 1.25rem;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes hpFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hpFadeDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .hp-h1 { font-size: 26px; }
+  .hp-cards { grid-template-columns: 1fr; }
+  .hp-stat-val { font-size: 22px; }
+  .hp-step-num { font-size: 26px; min-width: 40px; }
+}
