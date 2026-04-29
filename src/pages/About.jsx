@@ -106,20 +106,21 @@ export default function About() {
   return (
     <div className="ab-root">
 
-      {/* ── HERO ── */}
+      {/* ── HERO — dark split layout, left text / right stats panel ── */}
       <section className="ab-hero">
-        <div className="ab-hero-glow" />
 
-        <div className="ab-hero-inner">
-          <div className="ab-badge">
-            <span className="ab-badge-dot" />
+        {/* Left column — text */}
+        <div className="ab-hero-left">
+          <div className="ab-hero-overline">
+            <span className="ab-overline-line" />
             Cardiovascular AI research
           </div>
 
           <h1 className="ab-h1">
-            Making Heart Disease<br />
-            <em>Prediction Accessible</em><br />
-            To Everyone
+            Making<br />
+            Heart Disease<br />
+            <em>Prediction</em><br />
+            Accessible
           </h1>
 
           <p className="ab-hero-sub">
@@ -129,31 +130,48 @@ export default function About() {
             to both clinical environments and everyday users.
           </p>
 
-          {/* ECG decoration */}
-          <svg className="ab-ecg" viewBox="0 0 700 52" xmlns="http://www.w3.org/2000/svg">
-            <path
-              className="ab-ecg-path"
-              d="M0,26 L70,26 L80,26 L88,8 L96,44 L104,2 L112,50 L120,26
-                 L150,26 L170,26 L178,8 L186,44 L194,2 L202,50 L210,26
-                 L240,26 L260,26 L268,8 L276,44 L284,2 L292,50 L300,26
-                 L330,26 L350,26 L358,8 L366,44 L374,2 L382,50 L390,26
-                 L420,26 L440,26 L448,8 L456,44 L464,2 L472,50 L480,26
-                 L510,26 L530,26 L538,8 L546,44 L554,2 L562,50 L570,26
-                 L600,26 L620,26 L628,8 L636,44 L644,2 L652,50 L660,26 L700,26"
-              fill="none"
-            />
-          </svg>
+          <a href="/prediction" className="ab-hero-cta">
+            Try the predictor →
+          </a>
         </div>
 
-        {/* Stats strip */}
-        <div className="ab-stats">
-          {stats.map((s) => (
-            <div className="ab-stat" key={s.lbl}>
-              <div className="ab-stat-val">{s.val}</div>
-              <div className="ab-stat-lbl">{s.lbl}</div>
+        {/* Right column — dark panel with stats + ECG */}
+        <div className="ab-hero-right">
+          <div className="ab-hero-panel">
+
+            <div className="ab-panel-label">System performance</div>
+
+            <div className="ab-panel-stats">
+              {stats.map((s) => (
+                <div className="ab-panel-stat" key={s.lbl}>
+                  <div className="ab-panel-stat-val">{s.val}</div>
+                  <div className="ab-panel-stat-lbl">{s.lbl}</div>
+                </div>
+              ))}
             </div>
-          ))}
+
+            <div className="ab-panel-divider" />
+
+            {/* ECG inside dark panel */}
+            <svg className="ab-panel-ecg" viewBox="0 0 400 44" xmlns="http://www.w3.org/2000/svg">
+              <path
+                className="ab-panel-ecg-path"
+                d="M0,22 L40,22 L48,22 L54,6 L60,38 L66,1 L72,43 L78,22
+                   L100,22 L118,22 L124,6 L130,38 L136,1 L142,43 L148,22
+                   L170,22 L188,22 L194,6 L200,38 L206,1 L212,43 L218,22
+                   L240,22 L258,22 L264,6 L270,38 L276,1 L282,43 L288,22
+                   L310,22 L330,22 L336,6 L342,38 L348,1 L354,43 L360,22 L400,22"
+                fill="none"
+              />
+            </svg>
+
+            <div className="ab-panel-footer">
+              <span className="ab-panel-dot" />
+              Model active · Real-time inference
+            </div>
+          </div>
         </div>
+
       </section>
 
       {/* ── MISSION ── */}
