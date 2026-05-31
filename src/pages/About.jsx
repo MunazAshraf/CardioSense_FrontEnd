@@ -49,31 +49,31 @@ const features = [
   },
   {
     icon: <ClockIcon />,
-    title: "Instant predictions",
+    title: "Instant Predictions",
     desc: "Real-time inference returns a complete risk assessment in under 3 seconds no waiting no lab delays.",
     accent: "ab-blue",
   },
   {
     icon: <ShieldIcon />,
-    title: "Privacy-first design",
+    title: "Privacy-First Design",
     desc: "All patient data is processed securely. No personally identifiable information is stored or shared.",
     accent: "ab-green",
   },
   {
     icon: <GlobeIcon />,
-    title: "Web",
+    title: "Website",
     desc: "Available as both a web application and making cardiovascular screening accessible anywhere.",
     accent: "ab-amber",
   },
   {
     icon: <ChartIcon />,
-    title: "13 clinical markers",
+    title: "13 Clinical Markers",
     desc: "Analyzes age, cholesterol, BP, ECG results, thalassemia, ST depression and 8 more validated clinical features.",
     accent: "ab-purple",
   },
   {
     icon: <HeartIcon size={28} />,
-    title: "Early intervention",
+    title: "Early Intervention",
     desc: "Designed to flag high-risk individuals before symptoms worsen, enabling proactive clinical decisions.",
     accent: "ab-rose",
   },
@@ -96,10 +96,10 @@ const markers = [
 ];
 
 const stats = [
-  { val: "94%", lbl: "Model accuracy" },
-  { val: "13", lbl: "Clinical markers" },
-  { val: "<3s", lbl: "Prediction time" },
-  { val: "2", lbl: "Platforms supported" },
+  { val: "94%", lbl: "Model Accuracy" },
+  { val: "13", lbl: "Clinical Markers" },
+  { val: "<3s", lbl: "Prediction Time" },
+  { val: "2", lbl: "Platforms Supported" },
 ];
 
 export default function About() {
@@ -125,13 +125,13 @@ export default function About() {
 
           <p className="ab-hero-sub">
             Cardiovascular diseases remain the leading cause of mortality worldwide.
-            We built an intelligent prediction system using ML and Deep Learning to
+            We built an intelligent prediction system using Machine Learning to
             bring fast, cost-effective and accurate cardiac risk assessment
             to both clinical environments and everyday users.
           </p>
 
           <a href="/prediction" className="ab-hero-cta">
-            Try the predictor →
+            Try the Predictor →
           </a>
         </div>
 
@@ -139,7 +139,7 @@ export default function About() {
         <div className="ab-hero-right">
           <div className="ab-hero-panel">
 
-            <div className="ab-panel-label">System performance</div>
+            <div className="ab-panel-label">System Performance</div>
 
             <div className="ab-panel-stats">
               {stats.map((s) => (
@@ -167,7 +167,7 @@ export default function About() {
 
             <div className="ab-panel-footer">
               <span className="ab-panel-dot" />
-              Model active · Real-time inference
+              Model Active · Real-Time Inference
             </div>
           </div>
         </div>
@@ -180,7 +180,7 @@ export default function About() {
           <div className="ab-mission-text">
             <p className="ab-eyebrow">Our mission</p>
             <h2 className="ab-h2">
-              Clinical-grade insights,<br />without the clinic
+              Clinical-Grade Insights,<br />Without The Clinic
             </h2>
             <p className="ab-body">
               Traditional cardiac assessment requires laboratory tests, specialist consultation,
@@ -195,14 +195,14 @@ export default function About() {
             <div className="ab-mission-pills">
               <span className="ab-pill ab-pill--red">Heart Attack Dataset</span>
               <span className="ab-pill ab-pill--blue">ML + Deep Learning</span>
-              <span className="ab-pill ab-pill--green">Android &amp; Web</span>
+              <span className="ab-pill ab-pill--green"> Website</span>
             </div>
           </div>
 
           <div className="ab-mission-card">
             <div className="ab-mission-card-header">
               <HeartIcon size={16} />
-              Risk assessment output
+              Risk Assessment Output
             </div>
             <div className="ab-mission-card-body">
               <div className="ab-mock-gauge">
@@ -216,7 +216,7 @@ export default function About() {
               </div>
               <div className="ab-mock-result ab-mock-result--high">
                 <span className="ab-mock-dot" />
-                Elevated cardiovascular risk detected
+                Elevated Cardiovascular Risk Detected
               </div>
               <div className="ab-mock-features">
                 {["Age: 58", "Chol: 271 mg/dl", "Max HR: 112 bpm", "Oldpeak: 2.4"].map((f) => (
@@ -237,8 +237,8 @@ export default function About() {
       {/* ── FEATURES ── */}
       <section className="ab-section ab-features-section">
         <div className="ab-section-inner">
-          <p className="ab-eyebrow ab-center">System capabilities</p>
-          <h2 className="ab-h2 ab-center">Built for real clinical value</h2>
+          <p className="ab-eyebrow ab-center">System Capabilities</p>
+          <h2 className="ab-h2 ab-center">Built for Real Clinical Value</h2>
           <div className="ab-features">
             {features.map((f) => (
               <div className={`ab-feat ab-feat--${f.accent}`} key={f.title}>
@@ -255,8 +255,8 @@ export default function About() {
       <section className="ab-section ab-markers-section">
         <div className="ab-section-inner ab-markers-inner">
           <div className="ab-markers-left">
-            <p className="ab-eyebrow">Input parameters</p>
-            <h2 className="ab-h2">13 validated<br />clinical markers</h2>
+            <p className="ab-eyebrow">Input Parameters</p>
+            <h2 className="ab-h2">13 Validated<br />Clinical Markers</h2>
             <p className="ab-body">
               Every prediction draws on a carefully selected set of standard health
               parameters the same data used in landmark cardiovascular studies
@@ -281,8 +281,8 @@ export default function About() {
             <HeartIcon size={36} />
           </div>
           <h2 className="ab-cta-title">
-            Our goal is to make cardiac care<br />
-            <em>proactive, not reactive</em>
+            Goal is to Make Cardiac Care<br />
+            <em>Proactive, not Reactive</em>
           </h2>
           <p className="ab-cta-sub">
             By surfacing risk before symptoms worsen, our system empowers patients and
@@ -290,8 +290,8 @@ export default function About() {
             and making preventive cardiology accessible to all.
           </p>
           <div className="ab-cta-btns">
-            <a href="/prediction" className="ab-btn-primary">Try the predictor</a>
-            <a href="/" className="ab-btn-outline">Back to home</a>
+            <a href="/prediction" className="ab-btn-primary">Try the Predictor</a>
+            <a href="/" className="ab-btn-outline">Back to Home</a>
           </div>
           <p className="ab-cta-disclaimer">
             For informational purposes only. Not a substitute for professional medical advice, diagnosis or treatment.

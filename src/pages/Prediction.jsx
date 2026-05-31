@@ -7,6 +7,15 @@ const initialForm = {
   caa: "", thall: "", target: "",
 };
 
+// Field-level validation rules
+const fieldRules = {
+  age:      { min: 1,   max: 117, label: "Age",                     msg: "Age must be between 1 and 117." },
+  trtbps:   { min: 0,   max: 370, label: "Resting BP",              msg: "Resting BP must be between 0 and 370 mm Hg." },
+  chol:     { min: 0,   max: 500, label: "Cholesterol",             msg: "Cholesterol must be between 0 and 500 mg/dl." },
+  thalachh: { min: 0,   max: 600, label: "Max heart rate",          msg: "Max heart rate must be between 0 and 600 bpm." },
+  oldpeak:  { min: 0.0, max: 8.0, label: "Oldpeak",                 msg: "Oldpeak must be between 0.0 and 8.0." },
+};
+
 const HeartIcon = ({ size = 20, className = "" }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className}>
     <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -38,10 +47,18 @@ const sections = [
     id: "demo",
     label: "Demographics",
     fields: [
-      { id: "age", label: "Age", type: "number", placeholder: "e.g. 52", min: 1, max: 120 },
+      {
+        id: "age", label: "Age", type: "number",
+        placeholder: "e.g. 52", min: 1, max: 117,
+      },
       {
         id: "sex", label: "Sex", type: "select",
-        options: [{ v: "1", l: "Male" }, { v: "0", l: "Female" }],
+        options: [
+          { v: "1", l: "Male" },
+          { v: "0", l: "Female" },
+          { v: "1", l: "Trans man" },   // same value as Male
+          { v: "0", l: "Trans woman" }, // same value as Female
+        ],
       },
     ],
   },
@@ -56,9 +73,22 @@ const sections = [
           { v: "3", l: "Non-anginal pain" }, { v: "4", l: "Asymptomatic" },
         ],
       },
-      { id: "trtbps", label: "Resting BP (mm Hg)", type: "number", placeholder: "e.g. 120", min: 80, max: 220 },
-      { id: "chol", label: "Cholesterol (mg/dl)", type: "number", placeholder: "e.g. 200", min: 100, max: 600 },
-      { id: "fbs", label: "Fasting blood sugar (mg/dl)", type: "number", placeholder: "e.g. 100" },
+      {
+        id: "trtbps", label: "Resting BP (mm Hg)", type: "number",
+        placeholder: "e.g. 120", min: 0, max: 370,
+      },
+      {
+        id: "chol", label: "Cholesterol (mg/dl)", type: "number",
+        placeholder: "e.g. 200", min: 0, max: 500,
+      },
+      {
+        // Changed from number input to Yes/No dropdown
+        id: "fbs", label: "Fasting blood sugar > 120 mg/dl", type: "select",
+        options: [
+          { v: "1", l: "Yes" },
+          { v: "0", l: "No" },
+        ],
+      },
       {
         id: "restecg", label: "Resting ECG result", type: "select",
         options: [
@@ -66,7 +96,10 @@ const sections = [
           { v: "2", l: "Left ventricular hypertrophy" },
         ],
       },
-      { id: "thalachh", label: "Max heart rate (thalach)", type: "number", placeholder: "e.g. 150", min: 60, max: 220 },
+      {
+        id: "thalachh", label: "Max heart rate (thalach)", type: "number",
+        placeholder: "e.g. 150", min: 0, max: 600,
+      },
     ],
   },
   {
@@ -77,7 +110,10 @@ const sections = [
         id: "exng", label: "Exercise-induced angina", type: "select",
         options: [{ v: "1", l: "Yes" }, { v: "0", l: "No" }],
       },
-      { id: "oldpeak", label: "Oldpeak — ST depression", type: "number", placeholder: "e.g. 1.0", min: 0, max: 10, step: "0.1" },
+      {
+        id: "oldpeak", label: "Oldpeak — ST depression", type: "number",
+        placeholder: "e.g. 1.0", min: 0, max: 8.0, step: "0.1",
+      },
       {
         id: "slp", label: "Slope of peak ST segment", type: "select",
         options: [{ v: "0", l: "Upsloping" }, { v: "1", l: "Flat" }, { v: "2", l: "Downsloping" }],
@@ -102,17 +138,40 @@ const sections = [
 ];
 
 export default function Prediction() {
-  const [form, setForm] = useState(initialForm);
-  const [result, setResult] = useState(null);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-
+  const [form, setForm]         = useState(initialForm);
+  const [result, setResult]     = useState(null);
+  const [error, setError]       = useState("");
+  const [loading, setLoading]   = useState(false);
   const [probability, setProbability] = useState(null);
+  // Tracks which numeric fields have been blurred and have an error
+  const [fieldErrors, setFieldErrors] = useState({});
+  // Tracks which fields have been blurred — error MESSAGE only shows after blur
+  const [touchedFields, setTouchedFields] = useState({});
+
+  // Validate a single numeric field against its rule
+  const validateField = (id, value) => {
+    const rule = fieldRules[id];
+    if (!rule || value === "") return "";
+    const num = parseFloat(value);
+    if (isNaN(num) || num < rule.min || num > rule.max) return rule.msg;
+    return "";
+  };
 
   const handle = (e) => {
-    setForm({ ...form, [e.target.id]: e.target.value });
+    const { id, value } = e.target;
+    setForm((prev) => ({ ...prev, [id]: value }));
     setResult(null);
     setError("");
+    // Validate immediately on every keystroke so the tick never appears for invalid values.
+    // Only surface the error message itself after blur (handled in handleBlur).
+    const msg = validateField(id, value);
+    setFieldErrors((prev) => ({ ...prev, [id]: msg }));
+  };
+
+  // Show inline error MESSAGE only when the field loses focus
+  const handleBlur = (e) => {
+    const { id } = e.target;
+    setTouchedFields((prev) => ({ ...prev, [id]: true }));
   };
 
   const filled = Object.entries(form)
@@ -123,12 +182,24 @@ export default function Prediction() {
 
   const validate = () => {
     const required = ["age","sex","cp","trtbps","chol","fbs","restecg","thalachh","exng","oldpeak","slp","caa","thall"];
-    return required.every((k) => form[k] !== "");
+    if (!required.every((k) => form[k] !== "")) return false;
+    // Also run range checks on all numeric fields
+    return Object.keys(fieldRules).every((id) => validateField(id, form[id]) === "");
   };
 
   const predict = async () => {
+    // Run all field validations and surface errors
+    const newErrors = {};
+    const newTouched = {};
+    Object.keys(fieldRules).forEach((id) => {
+      newErrors[id] = validateField(id, form[id]);
+      newTouched[id] = true;
+    });
+    setFieldErrors(newErrors);
+    setTouchedFields(newTouched);
+
     if (!validate()) {
-      setError("Please fill all required fields before predicting.");
+      setError("Please fix the highlighted errors and fill all required fields before predicting.");
       return;
     }
     setError("");
@@ -141,6 +212,7 @@ export default function Prediction() {
         body: JSON.stringify(form),
       });
       const data = await res.json();
+      console.log(data);
       setResult(data.prediction);
       setProbability(data.probability);
     } catch (err) {
@@ -154,6 +226,8 @@ export default function Prediction() {
     setForm(initialForm);
     setResult(null);
     setError("");
+    setFieldErrors({});
+    setTouchedFields({});
   };
 
   return (
@@ -226,7 +300,7 @@ export default function Prediction() {
               <p className="pd-main-eyebrow">
                 <EcgIcon /> Patient data entry
               </p>
-              <h1 className="pd-main-title">Clinical Assessment Form</h1>
+              <h1 className="pd-main-title">Cardiovascular Risk Evaluation</h1>
             </div>
             <button className="pd-reset-btn" onClick={reset}>Clear all</button>
           </div>
@@ -237,61 +311,85 @@ export default function Prediction() {
                 <span className="pd-section-label">{sec.label}</span>
               </div>
               <div className="pd-fields">
-                {sec.fields.map((field) => (
-                  <div
-                    key={field.id}
-                    className={`pd-field ${
-                      field.id === "restecg" || field.id === "thalachh" ? "pd-field--wide" : ""
-                    }`}
-                  >
-                    <label className="pd-label" htmlFor={field.id}>
-                      {field.label}
-                      {field.id !== "target" && <span className="pd-req">*</span>}
-                    </label>
+                {sec.fields.map((field) => {
+                  const hasError = !!fieldErrors[field.id];          // invalid value (hides tick immediately)
+                  const showError = hasError && !!touchedFields[field.id]; // show message only after blur
+                  const isFilled = form[field.id] !== "";
 
-                    {field.type === "select" ? (
-                      <div className="pd-select-wrap">
-                        <select
-                          id={field.id}
-                          value={form[field.id]}
-                          onChange={handle}
-                          className={`pd-select ${form[field.id] !== "" ? "pd-select--filled" : ""}`}
-                        >
-                          <option value="">Select…</option>
-                          {field.options.map((o) => (
-                            <option key={o.v} value={o.v}>{o.l}</option>
-                          ))}
-                        </select>
-                        <span className="pd-select-arrow">▾</span>
-                        {form[field.id] !== "" && (
-                          <span className="pd-field-check"><CheckIcon /></span>
-                        )}
-                      </div>
-                    ) : (
-                      <div className="pd-input-wrap">
-                        <input
-                          id={field.id}
-                          type={field.type}
-                          min={field.min}
-                          max={field.max}
-                          step={field.step || undefined}
-                          placeholder={field.placeholder}
-                          value={form[field.id]}
-                          onChange={handle}
-                          className={`pd-input ${form[field.id] !== "" ? "pd-input--filled" : ""}`}
-                        />
-                        {form[field.id] !== "" && (
-                          <span className="pd-field-check"><CheckIcon /></span>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                ))}
+                  return (
+                    <div
+                      key={field.id}
+                      className={`pd-field ${
+                        field.id === "restecg" || field.id === "thalachh" ? "pd-field--wide" : ""
+                      }`}
+                    >
+                      <label className="pd-label" htmlFor={field.id}>
+                        {field.label}
+                        {field.id !== "target" && <span className="pd-req">*</span>}
+                      </label>
+
+                      {field.type === "select" ? (
+                        <div className="pd-select-wrap">
+                          <select
+                            id={field.id}
+                            value={form[field.id]}
+                            onChange={handle}
+                            className={`pd-select ${isFilled ? "pd-select--filled" : ""}`}
+                          >
+                            <option value="">Select…</option>
+                            {field.options.map((o) => (
+                              <option key={o.l} value={o.v}>{o.l}</option>
+                            ))}
+                          </select>
+                          <span className="pd-select-arrow">▾</span>
+                          {isFilled && (
+                            <span className="pd-field-check"><CheckIcon /></span>
+                          )}
+                        </div>
+                      ) : (
+                        <div className="pd-input-wrap">
+                          <input
+                            id={field.id}
+                            type={field.type}
+                            min={field.min}
+                            max={field.max}
+                            step={field.step || undefined}
+                            placeholder={field.placeholder}
+                            value={form[field.id]}
+                            onChange={handle}
+                            onBlur={handleBlur}
+                            className={`pd-input ${isFilled ? "pd-input--filled" : ""} ${showError ? "pd-input--error" : ""}`}
+                          />
+                          {isFilled && !hasError && (
+                            <span className="pd-field-check"><CheckIcon /></span>
+                          )}
+                          {showError && (
+                            <span className="pd-field-check pd-field-check--error"><WarnIcon /></span>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Inline field error message — only after blur */}
+                      {showError && (
+                        <p className="pd-field-error">
+                          <WarnIcon /> {fieldErrors[field.id]}
+                        </p>
+                      )}
+
+                      {/* Allowed range hint when no error message is showing */}
+                      {!showError && fieldRules[field.id] && (
+                        <p className="pd-field-hint">
+                          Allowed range: {fieldRules[field.id].min} – {fieldRules[field.id].max}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </section>
           ))}
 
-          {/* Error */}
+          {/* Global error */}
           {error && (
             <div className="pd-error">
               <WarnIcon />
@@ -300,31 +398,34 @@ export default function Prediction() {
           )}
 
           {/* Result */}
-          {result !== null && (
-  <div className={`pd-result pd-result--${result === 1 ? "high" : "low"}`}>
-    <div className="pd-result-icon">
-      {result === 1 ? <HeartIcon size={28} /> : <CheckIcon />}
-    </div>
-    <div className="pd-result-body">
-      <p className="pd-result-title">
-        {result === 1 ? "Elevated cardiovascular risk" : "Lower cardiovascular risk"}
-      </p>
-      <p className="pd-result-sub">
-        {result === 1
-          ? "This profile shows elevated risk indicators. Further clinical evaluation and specialist consultation is strongly recommended."
-          : "This profile shows lower-risk indicators. Continued healthy habits and routine monitoring are advised."}
-      </p>
-      {probability !== null && (
-        <p className="pd-result-prob">
-          Model confidence: <strong>{probability}%</strong>
+          {result !== null && (() => {
+  const confidence = result === 1
+    ? probability
+    : (100 - probability).toFixed(1);
+  const confidenceLabel = result === 1 ? "High Risk" : "Low Risk";
+
+  return (
+    <div className={`pd-result pd-result--${result === 1 ? "high" : "low"}`}>
+      <div className="pd-result-icon">
+        {result === 1 ? <HeartIcon size={28} /> : <CheckIcon />}
+      </div>
+      <div className="pd-result-body">
+        <p className="pd-result-title">
+          {result === 1 ? "Elevated cardiovascular risk" : "Lower cardiovascular risk"}
         </p>
-      )}
+        <p className="pd-result-sub">
+          {result === 1
+            ? "This profile shows elevated risk indicators. Further clinical evaluation and specialist consultation is strongly recommended."
+            : "This profile shows lower-risk indicators. Continued healthy habits and routine monitoring are advised."}
+        </p>
+        <p>Model Confidence: <strong>{confidence}%</strong> {confidenceLabel}</p>
+      </div>
+      <div className="pd-result-badge">
+        {result === 1 ? "High risk" : "Low risk"}
+      </div>
     </div>
-    <div className="pd-result-badge">
-      {result === 1 ? "High risk" : "Low risk"}
-    </div>
-  </div>
-)}
+  );
+})()}
 
           {/* Submit */}
           <div className="pd-submit-row">
@@ -339,9 +440,7 @@ export default function Prediction() {
                   Analyzing…
                 </>
               ) : (
-                <>
-                  Predict risk
-                </>
+                <>Predict risk</>
               )}
             </button>
             <p className="pd-submit-note">

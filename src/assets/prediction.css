@@ -87,7 +87,7 @@
 }
 .pd-sidebar-sub {
   font-size: 12px;
-  color: #a08080;
+  color: #fff;
   line-height: 1.65;
 }
 
@@ -103,7 +103,7 @@
 }
 .pd-progress-label {
   font-size: 11px;
-  color: #806060;
+  color: #fff;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -126,7 +126,7 @@
 }
 .pd-progress-sub {
   font-size: 11px;
-  color: #5a3535;
+  color: #fff;
   margin-top: 5px;
 }
 
@@ -142,7 +142,7 @@
   align-items: center;
   gap: 10px;
   font-size: 12px;
-  color: #806060;
+  color: #fff;
   text-decoration: none;
   padding: 7px 10px;
   border-radius: 8px;
@@ -491,4 +491,44 @@
   font-size: 12px;
   margin-top: 6px;
   opacity: 0.8;
+}
+
+/* ── Paste these rules into your existing prediction.css ── */
+
+/* Input error state */
+.pd-input--error {
+  border-color: #e24b4a !important;
+  background: #fcebeb !important;
+  color: #501313;
+}
+
+/* Warn icon inside an error input */
+.pd-field-check--error {
+  color: #e24b4a;
+}
+
+/* Inline field error message (shown on blur) */
+.pd-field-error {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #a32d2d;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.pd-field-error svg {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+}
+
+/* Allowed-range hint (shown when field is clean) */
+.pd-field-hint {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #888780;
+  letter-spacing: 0.01em;
 }

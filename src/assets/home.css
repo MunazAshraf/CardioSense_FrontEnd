@@ -93,7 +93,7 @@
 .hp-hero-sub {
   font-family: 'Helvetica Neue', sans-serif;
   font-size: 15px;
-  color: #6b4c4c;
+  color: #fff;
   line-height: 1.75;
   margin-bottom: 2rem;
   animation: hpFadeUp 0.6s ease 0.2s both;
@@ -754,7 +754,7 @@
   .hp-hero-sub {
     font-family: 'Helvetica Neue', sans-serif;
     font-size: 15px;
-    color: #c4a0a0;
+    color: #fff;
     line-height: 1.75;
     margin-bottom: 2rem;
     animation: hpFadeUp 0.6s ease 0.2s both;

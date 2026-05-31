@@ -60,14 +60,14 @@ const ChevronIcon = ({ open }) => (
 const features = [
   {
     icon: <ShieldIcon />,
-    label: "Accurate predictions",
+    label: "Accurate Predictions",
     desc: "Trained on clinical datasets, delivering high-precision cardiovascular risk scores from 13 standard health metrics.",
     accent: "accent-red",
   },
   {
     icon: <BoltIcon />,
-    label: "Instant results",
-    desc: "Real-time inference returns a complete risk assessment with feature attribution in under 3 seconds.",
+    label: "Instant Results",
+    desc: "Real-time inference returns a complete risk assessment with feature attribution.",
     accent: "accent-blue",
   },
   {
@@ -78,7 +78,7 @@ const features = [
   },
   {
     icon: <ChartIcon />,
-    label: "Privacy-first",
+    label: "Privacy-First",
     desc: "No data stored or shared. All inference runs server-side with full end-to-end encryption.",
     accent: "accent-amber",
   },
@@ -87,26 +87,26 @@ const features = [
 const steps = [
   {
     n: "01",
-    title: "Enter health data",
-    desc: "Fill in 13 clinical features — age, blood pressure, cholesterol, ECG results, and more.",
+    title: "Enter Health Data",
+    desc: "Fill in 13 clinical features like age, blood pressure, cholesterol, ECG results and more.",
   },
   {
     n: "02",
-    title: "Model runs inference",
+    title: "Model Runs Inference",
     desc: "Our trained classifier processes inputs and computes a probabilistic cardiovascular risk score.",
   },
   {
     n: "03",
-    title: "Review your report",
-    desc: "See your risk level, key contributing factors, and recommended next steps — instantly.",
+    title: "Review Your Report",
+    desc: "See your risk level, key contributing factor and recommended next steps instantly.",
   },
 ];
 
 const stats = [
-  { value: "94%", label: "Model accuracy" },
-  { value: "<3s", label: "Response time" },
-  { value: "13", label: "Clinical features" },
-  { value: "100%", label: "Private & secure" },
+  { value: "94%", label: "Model Accuracy" },
+  { value: "<3s", label: "Response Time" },
+  { value: "13", label: "Clinical Features" },
+  { value: "100%", label: "Private & Secure" },
 ];
 
 const diseases = [
@@ -207,7 +207,7 @@ export default function Home() {
   <div className="hp-hero-inner">
     <div className="hp-badge">
       <EcgIcon />
-      Powered by machine learning
+      Powered by Machine Learning
     </div>
  
     <h1 className="hp-h1">
@@ -226,7 +226,7 @@ export default function Home() {
         Start prediction
       </Link>
       <Link to="/about" className="hp-btn-outline">
-        Learn how it works
+        Learn How it Works
       </Link>
     </div>
  
@@ -259,7 +259,7 @@ export default function Home() {
       <section className="hp-section hp-section--features">
         <div className="hp-section-inner">
           <p className="hp-section-eyebrow">Features</p>
-          <h2 className="hp-section-title">Why use our system?</h2>
+          <h2 className="hp-section-title">Built for Clinical Precision</h2>
 
           <div className="hp-cards">
             {features.map((f) => (
@@ -276,8 +276,8 @@ export default function Home() {
       {/* ── HOW IT WORKS — dark bg, horizontal timeline ── */}
       <section className="hp-section hp-section--how">
         <div className="hp-section-inner">
-          <p className="hp-section-eyebrow hp-eyebrow--light">How it works</p>
-          <h2 className="hp-section-title hp-title--light">Three steps to your result</h2>
+          <p className="hp-section-eyebrow hp-eyebrow--light">How it Works</p>
+          <h2 className="hp-section-title hp-title--light">A Simple Three-Step Clinical Workflow</h2>
 
           <div className="hp-steps-row">
             {steps.map((s, i) => (
@@ -296,11 +296,11 @@ export default function Home() {
       <section className="hp-section hp-section--accordion">
         <div className="hp-section-inner hp-accordion-inner">
           <div className="hp-accordion-header">
-            <p className="hp-section-eyebrow">Medical knowledge</p>
-            <h2 className="hp-section-title">Understanding cardiovascular<br />conditions</h2>
+            <p className="hp-section-eyebrow">Medical Knowledge</p>
+            <h2 className="hp-section-title">Understanding Cardiovascular<br />Conditions</h2>
             <p className="hp-accordion-sub">
-              Learn about the major heart diseases our model is trained to detect — their
-              causes, symptoms, and clinical significance.
+              Learn about the major heart diseases our model is trained to detect their
+              causes, symptoms and clinical significance.
             </p>
           </div>
 
@@ -323,14 +323,14 @@ export default function Home() {
           <div className="hp-cta-icon">
             <HeartIcon size={36} />
           </div>
-          <h2 className="hp-cta-title">Start your heart risk assessment</h2>
-          <p className="hp-cta-sub">Free, instant, and fully private. Takes under 2 minutes.</p>
+          <h2 className="hp-cta-title">Start Heart Risk Assessment</h2>
+          <p className="hp-cta-sub">Free, Instant and Fully Private.</p>
           <Link to="/prediction" className="hp-btn-cta">
-            Begin prediction
+            Begin Prediction
           </Link>
           <p className="hp-disclaimer">
             For informational purposes only. Not a substitute for professional medical advice,
-            diagnosis, or treatment.
+            diagnosis or treatment.
           </p>
         </div>
       </section>
